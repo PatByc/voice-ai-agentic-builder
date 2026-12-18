@@ -1,0 +1,33 @@
+{
+  "name": "PR011 Tatravet — Powód kontaktu",
+  "type": "ai",
+  "description": "Klasyfikuje główny powód kontaktu na podstawie całej rozmowy. Wybierz dokładnie jedną kategorię. Użyj kategorii 'Nieustalony powód' wyłącznie przy ciszy, przerwanym połączeniu lub braku wystarczających informacji. Nie wnioskuj faktów, których rozmówca nie podał.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "powodKontaktu": {
+        "type": "string",
+        "enum": [
+          "Umówienie wizyty",
+          "Zmiana / odwołanie wizyty",
+          "Pytanie o zdrowie zwierzęcia",
+          "Pytanie o usługi / ceny",
+          "Wyniki badań / kontynuacja leczenia",
+          "Informacje organizacyjne",
+          "Inne",
+          "Nieustalony powód"
+        ],
+        "description": "Jeden główny powód kontaktu. 'Informacje organizacyjne' obejmują godziny otwarcia, lokalizację i przygotowanie do wizyty."
+      },
+      "opisPowodu": {
+        "type": "string",
+        "description": "Krótki, rzeczowy opis potrzeby rozmówcy na podstawie rozmowy, np. 'umówienie chomika na szczepienie'. Jeśli powodu nie ustalono, zwróć pusty tekst."
+      }
+    },
+    "required": [
+      "powodKontaktu",
+      "opisPowodu"
+    ],
+    "additionalProperties": false
+  }
+}

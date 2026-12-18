@@ -1,0 +1,63 @@
+{
+  "project_code": "PRX03",
+  "agent_name": "LiniaVet FB Campaign PL",
+  "description": "Polish demonstration receptionist for the fictional veterinary clinic Uśmiechnięte Zwierzaki, with simulated reception workflows and optional LiniaVet consultation booking.",
+  "provider": "vapi",
+  "account_id": "vapi-1",
+  "provider_agent_id": "74ed8e97-d4d0-430b-ac01-99dcad254567",
+  "inbound_phone": {
+    "number": "+48618347114",
+    "provider": "vapi",
+    "vapi_phone_number_id": "0f3821cf-4a6c-4a3c-abae-787b77dc7618",
+    "sip_uri": "sip:+48618347114@sip.vapi.ai",
+    "telnyx_fqdn_connection_id": "3000494667528668315",
+    "telnyx_routing_status": "pending"
+  },
+  "status": "draft",
+  "language": "pl",
+  "niche": "veterinary clinic phone reception",
+  "use_case": "immersive-veterinary-reception-demo",
+  "trigger": "Facebook campaign lead expresses interest in LiniaVet or veterinary phone reception",
+  "created_at": "2026-10-17",
+  "updated_at": "2026-10-19",
+  "version": "2.0",
+  "compliance": "development-recording-and-transcript-enabled",
+  "model": {
+    "provider": "openai",
+    "model_id": "gpt-live-1",
+    "speaker": true,
+    "reasoner_model_id": "gpt-5.6-sol",
+    "reasoning_effort": "xhigh"
+  },
+  "voice": {
+    "provider": "openai",
+    "voice_id": "cedar",
+    "voice_name": "Cedar"
+  },
+  "transcriber": {
+    "provider": "deepgram",
+    "model": "nova-3",
+    "language": "pl"
+  },
+  "artifactPlan": {
+    "recordingEnabled": true,
+    "transcriptPlan": {
+      "enabled": true
+    }
+  },
+  "variables": {
+    "today": "Current date and time in Europe/Warsaw (injected automatically)"
+  },
+  "tools": [
+    "search_liniavet_faq",
+    "checkCalendar-Make",
+    "bookCalendar-Make",
+    "endCall"
+  ],
+  "calendarAutomation": {
+    "scenario": "OL Cal.com FB Campaign",
+    "scenarioId": "9991360",
+    "branding": "unchanged by decision",
+    "purpose": "LiniaVet sales consultation only"
+  }
+}

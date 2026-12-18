@@ -1,0 +1,164 @@
+{
+  "name": "LiniaVet Veterinary Clinic Campaign Lead",
+  "type": "ai",
+  "description": "Extract veterinary-clinic pain, qualification, objections, workload context, and consultation outcome from a LiniaVet campaign call. Use 'unknown' when the caller did not provide a value. Never infer missing facts or numbers.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "summary": {
+        "type": "string",
+        "description": "Concise factual summary of the call and its outcome."
+      },
+      "demoMode": {
+        "type": "string",
+        "enum": ["veterinary_reception_demo", "discussed_clinic", "both", "skipped_demo", "not_completed"],
+        "description": "How the prospect used the call."
+      },
+      "demoScenario": {
+        "type": "string",
+        "enum": ["operational_faq", "appointment_request", "medical_escalation", "other", "none", "unknown"],
+        "description": "Primary veterinary receptionist scenario demonstrated, if any."
+      },
+      "clinicName": {
+        "type": "string",
+        "description": "Veterinary clinic name explicitly supplied by the prospect, or 'unknown'."
+      },
+      "prospectRole": {
+        "type": "string",
+        "description": "Prospect's stated role in the clinic, or 'unknown'."
+      },
+      "currentCallHandling": {
+        "type": "string",
+        "description": "How the clinic currently handles inbound calls, or 'unknown'."
+      },
+      "mainOperationalProblem": {
+        "type": "string",
+        "description": "Main confirmed telephone-reception problem, or 'unknown'."
+      },
+      "staffInterruptionPattern": {
+        "type": "string",
+        "description": "How calls interrupt reception or veterinary staff, or 'unknown'."
+      },
+      "missedOrAfterHoursDemand": {
+        "type": "string",
+        "description": "Caller-provided description or estimate of missed or after-hours calls, or 'unknown'."
+      },
+      "routineCallBurden": {
+        "type": "string",
+        "description": "Routine call categories or workload consuming staff time, or 'unknown'."
+      },
+      "approximateCallVolume": {
+        "type": "string",
+        "description": "Caller-provided call volume with its period, or 'unknown'. Never normalize or invent a number."
+      },
+      "currentSchedulingSystem": {
+        "type": "string",
+        "description": "Calendar or veterinary practice-management system explicitly named by the prospect, or 'unknown'."
+      },
+      "humanOnlyScenarios": {
+        "type": "string",
+        "description": "Calls the prospect says must always involve veterinary staff or another human, or 'unknown'."
+      },
+      "desiredLiniaVetUse": {
+        "type": "string",
+        "description": "What the prospect would want LiniaVet to handle, or 'unknown'."
+      },
+      "integrationNeed": {
+        "type": "string",
+        "description": "Confirmed integration need or question, or 'none'."
+      },
+      "workloadScenario": {
+        "type": "string",
+        "description": "Illustrative workload or financial scenario discussed using caller-provided inputs and explicit assumptions, or 'not_calculated'."
+      },
+      "mainObjection": {
+        "type": "string",
+        "description": "Prospect's main stated concern or objection, or 'none'."
+      },
+      "interestLevel": {
+        "type": "string",
+        "enum": ["high", "medium", "low", "not_interested", "unknown"],
+        "description": "Interest level supported by the prospect's statements."
+      },
+      "potentialFit": {
+        "type": "string",
+        "enum": ["yes", "no", "unknown"],
+        "description": "Whether the conversation provides evidence of potential fit."
+      },
+      "prospectName": {
+        "type": "string",
+        "description": "Name explicitly provided and confirmed for consultation booking, or 'unknown'."
+      },
+      "prospectPhone": {
+        "type": "string",
+        "description": "Caller number used for SMS booking confirmation, or 'unknown'. Do not infer an unavailable number."
+      },
+      "bookingConsent": {
+        "type": "boolean",
+        "description": "Whether the prospect explicitly agreed to book the read-back consultation date and time under the confirmed name and receive confirmation by SMS."
+      },
+      "bookingStatus": {
+        "type": "string",
+        "enum": ["booked", "pending", "failed", "declined", "not_offered", "unknown"],
+        "description": "Final consultation booking status based on the bookCalendar-Make result. Use 'booked' only after explicit tool confirmation."
+      },
+      "bookingId": {
+        "type": "string",
+        "description": "Confirmed consultation booking identifier returned by bookCalendar-Make, or 'unknown'."
+      },
+      "bookedStart": {
+        "type": "string",
+        "description": "Confirmed consultation start returned by bookCalendar-Make, or 'unknown'."
+      },
+      "bookedTimezone": {
+        "type": "string",
+        "description": "Confirmed consultation timezone returned by bookCalendar-Make, or 'unknown'."
+      },
+      "agreedFollowUp": {
+        "type": "string",
+        "description": "Next step explicitly agreed during the call, or 'none'."
+      },
+      "callOutcome": {
+        "type": "string",
+        "enum": ["qualified_booked", "qualified_not_booked", "interested_more_discovery_needed", "not_interested", "not_a_fit", "incomplete"],
+        "description": "Primary call outcome."
+      },
+      "callSuccessful": {
+        "type": "boolean",
+        "description": "True when the prospect experienced a useful veterinary-specific interaction, meaningful pain discovery occurred, and the call reached an appropriate next step without unsupported claims or pressure."
+      }
+    },
+    "required": [
+      "summary",
+      "demoMode",
+      "demoScenario",
+      "clinicName",
+      "prospectRole",
+      "currentCallHandling",
+      "mainOperationalProblem",
+      "staffInterruptionPattern",
+      "missedOrAfterHoursDemand",
+      "routineCallBurden",
+      "approximateCallVolume",
+      "currentSchedulingSystem",
+      "humanOnlyScenarios",
+      "desiredLiniaVetUse",
+      "integrationNeed",
+      "workloadScenario",
+      "mainObjection",
+      "interestLevel",
+      "potentialFit",
+      "prospectName",
+      "prospectPhone",
+      "bookingConsent",
+      "bookingStatus",
+      "bookingId",
+      "bookedStart",
+      "bookedTimezone",
+      "agreedFollowUp",
+      "callOutcome",
+      "callSuccessful"
+    ],
+    "additionalProperties": false
+  }
+}

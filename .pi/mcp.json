@@ -1,13 +1,14 @@
 {
   "mcpServers": {
     "vapi": {
-      "url": "https://mcp.vapi.ai/mcp",
-      "headers": {
-        "Authorization": "Bearer ${VAPI_API_KEY}"
-      }
+      "url": "https://mcp.vapi.ai/mcp"
     },
     "make": {
       "url": "https://mcp.make.com"
+    },
+    "livekit-docs": {
+      "url": "https://docs.livekit.io/mcp",
+      "description": "Search current official LiveKit documentation, examples, changelogs, and pricing. Documentation only; no runtime mutations."
     }
   }
 }

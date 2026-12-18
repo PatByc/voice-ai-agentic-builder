@@ -1,0 +1,46 @@
+# Podstawowe informacje
+
+## Czym jest placówka?
+Weterynaryjne Centrum Garfild to placówka weterynaryjna w Poznaniu. Agent korzysta wyłącznie z oficjalnej strony placówki.
+
+# Kontakt
+
+## Jaki jest adres?
+Jana Henryka Dąbrowskiego 130C, 60-576 Poznań.
+
+## Jaki jest telefon?
+784 355 358.
+
+## Jaka jest strona?
+Oficjalna strona: https://wetgarfild.pl/
+
+# Godziny otwarcia
+
+## Kiedy placówka jest otwarta?
+Potwierdzone godziny: poniedziałek–piątek 12:00–20:00. Godziny wyjątkowe należy potwierdzić.
+
+# Usługi i zwierzęta
+
+## Jakie usługi i zwierzęta są potwierdzone?
+Oficjalne źródło potwierdza: zwierzęta towarzyszące i egzotyczne, laboratorium, chirurgia, czipowanie, USG, stomatologia, paszporty, zaplecze szpitalne i znieczulenie wziewne. Dobór leczenia i badań należy do lekarza.
+
+# Wizyty
+
+## Jak umówić wizytę?
+Należy zadzwonić pod numer 784 355 358 lub użyć rezerwacji na oficjalnej stronie. Agent nie ma dostępu do kalendarza.
+
+# Ceny i płatności
+
+## Ile kosztują usługi?
+Nie znaleziono kompletnego cennika. Cenę należy potwierdzić z placówką.
+
+## Jakie są metody płatności?
+Nie znaleziono pełnej potwierdzonej listy metod płatności.
+
+# Bezpieczeństwo
+
+## Czy agent udziela porad medycznych?
+Nie. Agent nie diagnozuje, nie ocenia pilności, nie dobiera leczenia i nie interpretuje wyników. W nagłym przypadku należy natychmiast zadzwonić pod numer 784 355 358.
+
+## Co robi przy braku informacji?
+Mówi, że nie ma potwierdzonej informacji, i kieruje rozmówcę do placówki.

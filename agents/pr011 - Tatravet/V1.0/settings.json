@@ -1,0 +1,33 @@
+{
+  "demo_id": "pr011",
+  "version": "static-v1",
+  "project_code": "PR011",
+  "agent_name": "LiniaVet WebPage demo - Tatravet",
+  "description": "Static Tatravet voice-demo assistant with prompt-only FAQ and fictional per-call calendar.",
+  "provider": "vapi",
+  "status": "ready-for-provider-creation",
+  "language": "pl",
+  "use_case": "static-client-voice-demo",
+  "model": {
+    "provider": "openai",
+    "model_id": "gpt-live-1",
+    "speaker": true,
+    "reasoner_model_id": "gpt-5.6-sol",
+    "reasoning_effort": "xhigh"
+  },
+  "artifactPlan": {
+    "transcriptPlan": {
+      "enabled": true
+    },
+    "recordingEnabled": true
+  },
+  "maxDurationSeconds": 300,
+  "variables": [
+    "now"
+  ],
+  "tools": [],
+  "calendar": {
+    "persistence": "current-call-only",
+    "bookingLimit": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "description": "Tatravet GPT-Live receptionist with approved FAQ embedded directly in the speaker prompt.",
+  "updated_at": "2026-11-23",
+  "use_case": "veterinary-callback-lead-capture",
+  "provider": "vapi",
+  "model": {
+    "speaker": true,
+    "reasoner_model_id": "gpt-5.6-sol",
+    "model_id": "gpt-live-1",
+    "provider": "openai",
+    "reasoning_effort": "max"
+  },
+  "knowledge": {
+    "mode": "prompt-injected",
+    "source": "KB_PR011_Tatravet_v2.md"
+  },
+  "project_code": "PR011",
+  "agent_name": "pr011 - Tatravet",
+  "account_id": "8e04a544-224d-4e58-8c7c-3e986041e22c",
+  "maxDurationSeconds": 300,
+  "provider_agent_id": "4e3dbe8f-fdca-438b-b7ad-f040cd0625bf",
+  "status": "draft",
+  "demo_id": "pr011",
+  "language": "pl",
+  "version": "4.0"
+}

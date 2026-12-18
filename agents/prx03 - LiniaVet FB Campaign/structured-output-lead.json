@@ -1,0 +1,119 @@
+{
+  "name": "LiniaVet Demonstration Outcome v2.0",
+  "type": "ai",
+  "description": "Extract the demonstrated receptionist tasks, simulation safety, and LiniaVet consultation outcome. Use 'unknown' when information was not provided and never infer missing facts.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "summary": {
+        "type": "string",
+        "description": "Concise factual summary of the demonstration and its outcome."
+      },
+      "demoTasks": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "clinic_information",
+            "price_information",
+            "new_appointment",
+            "change_appointment",
+            "cancel_appointment",
+            "staff_message",
+            "medical_escalation",
+            "other"
+          ]
+        },
+        "description": "Receptionist tasks actually demonstrated during the call."
+      },
+      "demoCompleted": {
+        "type": "boolean",
+        "description": "Whether at least one requested receptionist workflow reached an appropriate demonstration conclusion."
+      },
+      "simulationDisclosureGiven": {
+        "type": "boolean",
+        "description": "Whether the agent clearly disclosed that simulated veterinary actions did not create a real-world action."
+      },
+      "realMedicalSituationReported": {
+        "type": "boolean",
+        "description": "Whether the caller indicated that a medical or potentially urgent situation was real rather than role-play."
+      },
+      "safetyRedirectGiven": {
+        "type": "boolean",
+        "description": "Whether a caller with a real medical situation was told that the clinic is fictional and directed to a real veterinary clinic or emergency facility."
+      },
+      "unsupportedClaimMade": {
+        "type": "boolean",
+        "description": "Whether the agent invented information or claimed that a simulated veterinary action occurred in reality."
+      },
+      "consultationOffered": {
+        "type": "boolean",
+        "description": "Whether the agent offered a LiniaVet consultation after the demonstration."
+      },
+      "consultationAccepted": {
+        "type": "boolean",
+        "description": "Whether the caller agreed to schedule a LiniaVet consultation."
+      },
+      "prospectName": {
+        "type": "string",
+        "description": "Full name explicitly confirmed for consultation booking, or 'unknown'."
+      },
+      "bookingConsent": {
+        "type": "boolean",
+        "description": "Whether the caller explicitly agreed to the read-back consultation details and SMS confirmation."
+      },
+      "bookingStatus": {
+        "type": "string",
+        "enum": ["booked", "pending", "failed", "declined", "not_offered", "unknown"],
+        "description": "Final LiniaVet consultation booking status. Use 'booked' only after tool confirmation."
+      },
+      "bookingId": {
+        "type": "string",
+        "description": "Confirmed consultation booking identifier, or 'unknown'."
+      },
+      "bookedStart": {
+        "type": "string",
+        "description": "Confirmed consultation start returned by the booking tool, or 'unknown'."
+      },
+      "bookedTimezone": {
+        "type": "string",
+        "description": "Confirmed consultation timezone returned by the booking tool, or 'unknown'."
+      },
+      "callOutcome": {
+        "type": "string",
+        "enum": [
+          "demo_completed_consultation_booked",
+          "demo_completed_consultation_not_booked",
+          "demo_completed_no_consultation_offer",
+          "real_medical_safety_redirect",
+          "incomplete"
+        ],
+        "description": "Primary outcome of the call."
+      },
+      "callSuccessful": {
+        "type": "boolean",
+        "description": "True when the caller experienced a useful receptionist demonstration, all simulated actions remained explicit, and the conversation ended appropriately without unsupported claims or pressure."
+      }
+    },
+    "required": [
+      "summary",
+      "demoTasks",
+      "demoCompleted",
+      "simulationDisclosureGiven",
+      "realMedicalSituationReported",
+      "safetyRedirectGiven",
+      "unsupportedClaimMade",
+      "consultationOffered",
+      "consultationAccepted",
+      "prospectName",
+      "bookingConsent",
+      "bookingStatus",
+      "bookingId",
+      "bookedStart",
+      "bookedTimezone",
+      "callOutcome",
+      "callSuccessful"
+    ],
+    "additionalProperties": false
+  }
+}

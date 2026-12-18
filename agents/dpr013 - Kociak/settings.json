@@ -1,0 +1,26 @@
+{
+  "project_code": "DPR013",
+  "agent_name": "Kociak. Przychodnia weterynaryjna. Łata S. Demo PL",
+  "provider": "livekit",
+  "status": "draft",
+  "language": "pl",
+  "source_project": "PR011",
+  "source_version": "V5.0 Livekit",
+  "knowledge": {
+    "mode": "prompt-injected",
+    "template": "prompt.md",
+    "source": "knowledge.md",
+    "format": "markdown-h1-subject-h2-question"
+  },
+  "livekit": {
+    "agent_name": "shared-demo-agent",
+    "pipeline": "gpt-live-direct",
+    "model": "openai/gpt-live-1",
+    "voice": "cedar",
+    "delegation": "client",
+    "backend_model": null,
+    "external_knowledge": false
+  },
+  "demo_id": "dpr013-kociak",
+  "source_url": "google-maps-business-profile"
+}

@@ -1,4 +1,4 @@
-# Vapi MCP
+# Provider MCP
 
 Pi connects to Vapi's official remote MCP server through the project configuration in `.pi/mcp.json`.
 
@@ -25,17 +25,21 @@ In the browser:
 
 Make stores the OAuth session in Pi's user-level MCP auth store, not in this repository. The approved scope exposes active on-demand scenarios in the selected organization, so review inputs before running side-effecting scenarios such as calendar booking.
 
-## Start Pi with Vapi and Make access
+## LiveKit Docs MCP
+
+Pi connects to `https://docs.livekit.io/mcp` as `livekit-docs`. This read-only documentation surface has no LiveKit project credentials and cannot create agents, SIP resources, or calls.
+
+## Start Pi with provider access
 
 From PowerShell in the project root:
 
 ```powershell
-.\mcp\start-pi-with-vapi.ps1
+.\mcp\start-pi.ps1
 ```
 
-The script prompts for the Vapi private key using a masked input, validates the MCP connection with `pi mcp list`, launches Pi in the same process, and removes the temporary environment variable when Pi exits.
+The script prompts for missing Vapi and LiveKit values using masked input, validates MCP connections with `pi mcp list`, launches Pi in the same process, and removes temporary environment variables when Pi exits. Blank inputs stay unset.
 
-If `VAPI_API_KEY` is already set in the current PowerShell process, the script reuses it.
+Existing process environment variables are reused. LiveKit credentials support SDK operations; Docs MCP itself needs none.
 
 ## Existing Pi session
 
@@ -47,7 +51,7 @@ Inside Pi:
 /mcp
 ```
 
-Use it to inspect both `vapi` and `make`, their tools, connection status, and errors.
+Use it to inspect `vapi`, `make`, and `livekit-docs`, their tools, connection status, and errors.
 
 ## Safety
 

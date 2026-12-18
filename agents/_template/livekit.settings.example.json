@@ -1,0 +1,14 @@
+{
+  "livekit": {
+    "agent_name": "",
+    "language": "pl",
+    "stt_model": "deepgram/nova-3",
+    "llm_model": "openai/gpt-4.1-mini",
+    "tts_model": "cartesia/sonic-3",
+    "voice": "",
+    "deployment_id": "",
+    "inbound_trunk_id": "",
+    "outbound_trunk_id": "",
+    "dispatch_rule_id": ""
+  }
+}

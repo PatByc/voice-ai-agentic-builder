@@ -1,0 +1,43 @@
+{
+    "description":  "Tatravet voice receptionist for knowledge retrieval and callback lead capture.",
+    "updated_at":  "2026-11-15",
+    "use_case":  "veterinary-callback-lead-capture",
+    "provider":  "vapi",
+    "tools":  [
+                  {
+                      "name":  "search_pr011_faq",
+                      "id":  "68115da8-a349-4eee-9820-21d1941ab7c0",
+                      "purpose":  "Tatravet knowledge retrieval"
+                  },
+                  {
+                      "name":  "endCall",
+                      "id":  "9dab0c16-e204-4a9a-9dea-8314c8432f0b",
+                      "purpose":  "End call after explicit farewell"
+                  }
+              ],
+    "model":  {
+                  "speaker":  true,
+                  "reasoner_model_id":  "gpt-5.6-sol",
+                  "model_id":  "gpt-live-1",
+                  "provider":  "openai",
+                  "reasoning_effort":  "xhigh"
+              },
+    "project_code":  "PR011",
+    "artifactPlan":  {
+                         "transcriptPlan":  {
+                                                "enabled":  true
+                                            },
+                         "recordingEnabled":  true
+                     },
+    "variables":  [
+
+                  ],
+    "agent_name":  "LiniaVet WebPage demo - Tatravet",
+    "account_id":  "8e04a544-224d-4e58-8c7c-3e986041e22c",
+    "maxDurationSeconds":  300,
+    "provider_agent_id":  "4e3dbe8f-fdca-438b-b7ad-f040cd0625bf",
+    "status":  "ready-for-provider-creation",
+    "demo_id":  "pr011",
+    "language":  "pl",
+    "version":  "2.0"
+}

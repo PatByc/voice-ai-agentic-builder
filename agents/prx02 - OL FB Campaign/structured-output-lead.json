@@ -68,13 +68,13 @@
         "type": "string",
         "description": "Name explicitly provided and confirmed for the booking, or 'unknown'."
       },
-      "prospectEmail": {
+      "prospectPhone": {
         "type": "string",
-        "description": "Email address explicitly provided and confirmed for the booking, or 'unknown'."
+        "description": "Caller number used for SMS booking confirmation, or 'unknown'. Do not infer a number that was unavailable."
       },
       "bookingConsent": {
         "type": "boolean",
-        "description": "Whether the prospect explicitly agreed to book the read-back date, time, timezone, name, and email."
+        "description": "Whether the prospect explicitly agreed to book the read-back date and time under the confirmed name and receive confirmation by SMS on the caller number."
       },
       "bookingStatus": {
         "type": "string",
@@ -123,7 +123,7 @@
       "interestLevel",
       "potentialFit",
       "prospectName",
-      "prospectEmail",
+      "prospectPhone",
       "bookingConsent",
       "bookingStatus",
       "bookingId",

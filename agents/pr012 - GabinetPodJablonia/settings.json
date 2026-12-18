@@ -1,0 +1,23 @@
+{
+  "project_code": "PR012",
+  "agent_name": "Gabinet pod Jablonia",
+  "provider": "livekit",
+  "status": "draft",
+  "clinic_approved": true,
+  "language": "pl",
+  "source_version": "OCR-FAQ-v2",
+  "livekit": {
+    "agent_name": "pr012-gabinet-pod-jablonia",
+    "default_variant": "gpt-live-client",
+    "variants": {
+      "gpt-live-client": {
+        "pipeline": "gpt-live-client",
+        "model": "openai/gpt-live-1",
+        "voice": "cedar",
+        "delegation": "responses",
+        "backend_model": "gpt-5.4-mini",
+        "knowledge": "clinic-approved-prompt"
+      }
+    }
+  }
+}

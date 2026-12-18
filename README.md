@@ -1,6 +1,6 @@
 # Voice AI Agentic Builder
 
-A local workspace for managing voice AI agents across providers (VAPI, ElevenLabs, and others). Tracks prompts, settings, accounts, and test results in one place.
+A local workspace for managing voice AI agents across providers (VAPI, ElevenLabs, LiveKit, and others). Tracks prompts, settings, accounts, and test results in one place.
 
 ## Structure
 
@@ -31,7 +31,12 @@ references/          Project reference material
 
 Linked Vapi agents use `agents/<agent>/vapi.config.json` as the complete deployable configuration. Use `scripts/vapi-config.ps1` to pull, validate, diff, and apply configuration without relying on the Vapi dashboard. See `docs/VAPI_CONFIG.md` for the workflow and secret-handling rules. The dated Vapi LLM, STT and TTS comparison is in `docs/VAPI_MODEL_CATALOG_2026-09-02.md`.
 
+## LiveKit configuration as code
+
+LiveKit Cloud agents use the Python worker in `livekit/agent.py` and guarded management CLI in `scripts/livekit-config.py`. See `docs/LIVEKIT_PROVIDER.md` for setup, deployment, SIP, outbound-call, MCP, and verification workflows.
+
 ## Providers
 
 - **VAPI** — 2 accounts
 - **ElevenLabs** — 1 account
+- **LiveKit Cloud** — 1 development account

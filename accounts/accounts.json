@@ -20,6 +20,13 @@
       "label": "ElevenLabs Account 1",
       "email": "",
       "notes": ""
+    },
+    {
+      "id": "livekit-1",
+      "provider": "livekit",
+      "label": "LiveKit Cloud Account 1",
+      "email": "",
+      "notes": "Free development account; credentials remain in environment variables."
     }
   ]
 }

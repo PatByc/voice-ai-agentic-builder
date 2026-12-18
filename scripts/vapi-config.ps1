@@ -64,6 +64,16 @@ function Get-AgentPaths {
     }
 
     $agentDirectory = Join-Path $ProjectRoot ("agents\" + $entries[0].folder)
+    $activeVersion = Get-PropertyValue -Object $entries[0] -Name "active_version"
+    if (-not [string]::IsNullOrWhiteSpace($activeVersion)) {
+        if ($activeVersion -match '[\\/]' -or $activeVersion -in @(".", "..")) {
+            throw "Invalid active_version for ${Code}: $activeVersion"
+        }
+        $agentDirectory = Join-Path $agentDirectory $activeVersion
+        if (-not (Test-Path -LiteralPath $agentDirectory -PathType Container)) {
+            throw "Active version directory does not exist for ${Code}: $agentDirectory"
+        }
+    }
     return [pscustomobject]@{
         AgentDirectory = $agentDirectory
         SettingsPath = Join-Path $agentDirectory "settings.json"

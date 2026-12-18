@@ -1,0 +1,63 @@
+{
+    "transcriber":  {
+                        "provider":  "deepgram",
+                        "language":  "pl",
+                        "model":  "nova-3"
+                    },
+    "description":  "Polish demonstration receptionist for the fictional veterinary clinic Uśmiechnięte Zwierzaki, with simulated reception workflows and optional LiniaVet consultation booking.",
+    "updated_at":  "2026-10-20",
+    "artifactPlan":  {
+                         "recordingEnabled":  true,
+                         "transcriptPlan":  {
+                                                "enabled":  true
+                                            }
+                     },
+    "calendarAutomation":  {
+                               "scenario":  "OL Cal.com FB Campaign",
+                               "branding":  "unchanged by decision",
+                               "purpose":  "LiniaVet sales consultation only",
+                               "scenarioId":  "9991360"
+                           },
+    "version":  "2.0",
+    "created_at":  "2026-10-17",
+    "provider":  "vapi",
+    "use_case":  "immersive-veterinary-reception-demo",
+    "compliance":  "development-recording-and-transcript-enabled",
+    "model":  {
+                  "reasoner_model_id":  "gpt-5.6-sol",
+                  "provider":  "openai",
+                  "model_id":  "gpt-live-1",
+                  "speaker":  true,
+                  "reasoning_effort":  "xhigh"
+              },
+    "project_code":  "PRX03",
+    "inbound_phone":  {
+                          "vapi_phone_number_id":  "0f3821cf-4a6c-4a3c-abae-787b77dc7618",
+                          "number":  "+48618347114",
+                          "sip_uri":  "sip:+48618347114@sip.vapi.ai",
+                          "telnyx_routing_status":  "pending",
+                          "provider":  "vapi",
+                          "telnyx_fqdn_connection_id":  "3000494667528668315"
+                      },
+    "variables":  {
+                      "today":  "Current date and time in Europe/Warsaw (injected automatically)"
+                  },
+    "account_id":  "vapi-1",
+    "tools":  [
+                  "search_liniavet_faq",
+                  "checkCalendar-Make",
+                  "bookCalendar-Make",
+                  "endCall"
+              ],
+    "agent_name":  "LiniaVet FB Campaign PL",
+    "voice":  {
+                  "provider":  "openai",
+                  "voice_id":  "cedar",
+                  "voice_name":  "Cedar"
+              },
+    "provider_agent_id":  "74ed8e97-d4d0-430b-ac01-99dcad254567",
+    "trigger":  "Facebook campaign lead expresses interest in LiniaVet or veterinary phone reception",
+    "status":  "draft",
+    "niche":  "veterinary clinic phone reception",
+    "language":  "pl"
+}

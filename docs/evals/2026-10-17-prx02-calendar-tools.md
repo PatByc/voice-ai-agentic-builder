@@ -90,10 +90,92 @@ A successful booking was intentionally not tested because it would create a real
 - The previously exposed Cal.com API key should still be rotated because removing it from the blueprint does not invalidate the old credential.
 - Rollback exports containing credentials are stored only under `C:\Users\aiagent\AppData\Local\Temp\voice-agent-backups`, outside the repository.
 
+## Event-type configuration centralization
+
+The Cal.com event type is now defined once in Make:
+
+```text
+eventTypeId = 3073479
+```
+
+Both availability and booking reference this variable. The blueprint contains one literal occurrence of the ID, the scenario remains active and valid, and post-change checks returned 16 slots for an available date and zero slots for an unavailable date.
+
+Runtime caller and booking data remain separate from static workflow configuration.
+
+## SMS-only booking integration
+
+After enabling phone-based booking and an SMS workflow on the Cal.com event type, the integration was updated to:
+
+- read the caller number from Vapi's documented `message.customer.number` field;
+- send `attendee.phoneNumber`, `timeZone: Europe/Warsaw`, and `language: pl` to Cal.com;
+- remove email from the Make mapping and Vapi booking tool;
+- use booking API version `2026-02-25`;
+- require explicit consent to both booking and SMS confirmation in the live speaker/reasoner prompts;
+- replace `prospectEmail` with `prospectPhone` in the attached Structured Output.
+
+Post-change verification:
+
+- Make scenario active and valid;
+- availability returned 16 slots through the webhook;
+- an intentionally invalid phone-based booking returned structured `status: failed` without creating an appointment or sending SMS;
+- live Vapi tool uses the SMS-only booking fields configured for that test revision;
+- all three Vapi tools remain attached;
+- live prompts and Structured Output match the SMS-only flow.
+
+## Test-call phone variable and duplicate-booking fix
+
+A live web-call test supplied `assistantOverrides.variableValues.phoneNumber`, while Make read only `message.customer.number`. Because web calls have no caller ID, Cal.com received an empty phone number. The same call also revealed that the reasoner automatically retried a failed booking (`book → check → book`) and that the speaker requested consent before collecting the full name. A later partial Vapi tool update also removed the booking tool's server URL, causing Vapi to fail before contacting Make.
+
+Fixes:
+
+- restored and verified the `bookCalendar-Make` server URL;
+- Make resolves SMS destination with `ifempty(message.artifact.variableValues.phoneNumber; message.customer.number)`;
+- test calls can provide `variableValues.phoneNumber`, while telephone calls fall back to verified caller ID;
+- the booking tool now structurally requires `firstName`, `lastName`, and `selectedStart`;
+- Make combines the two confirmed name fields for Cal.com;
+- the speaker asks once for “imię i nazwisko” before readback and consent;
+- one explicit consent authorizes exactly one booking call;
+- after any booking result, the reasoner may not make another calendar call in the same delegation;
+- failed booking is reported immediately, and a new check or booking requires a later explicit caller request.
+
+Verification:
+
+- booking tool server URL is present;
+- live tool schema requires both `firstName` and `lastName`;
+- synthetic booking with artifact `phoneNumber` and separate name fields reached Make without mapping errors;
+- synthetic booking with caller-ID fallback reached Make without mapping errors;
+- deliberately invalid starts returned structured `failed` without creating bookings or sending SMS;
+- hosted assistant advanced to `v19` and contains the full-name and no-automatic-retry rules.
+
+## Phone-based Cal.com Link reference
+
+Cal.com's newer Links editor exposed a phone-based public booking link rather than a numeric event-type editor URL:
+
+```text
+https://cal.com/patryk-byczynski-qnkisi/phonecontakt-optimizelabs
+```
+
+Make now identifies this booking configuration with the supported API pair:
+
+- `username = patryk-byczynski-qnkisi`
+- `eventTypeSlug = phonecontakt-optimizelabs`
+
+The old numeric `eventTypeId = 3073479` was removed from both availability and booking requests.
+
+Verification:
+
+- direct read-only Slots API: HTTP 200 and 26 slots for 2026-10-18;
+- Make availability webhook: HTTP 200, same 26 slots, 08:00–20:30 Europe/Warsaw;
+- safe past-date booking reached this phone-based configuration and was rejected only because it was in the past, with no email-required error;
+- Vapi injects the test-call `phoneNumber` into the booking tool through a server-side Static Body Field;
+- the phone link's required `name` and `attendeePhoneNumber` booking-field responses are mirrored alongside the canonical attendee object;
+- a direct safe past-date request with those responses passed field validation and reached only the expected “meeting in the past” rejection;
+- Make scenario remains active and valid.
+
 ## Verdict
 
 Availability path: **verified against live data and safe to use**.
 
-Booking failure path: **verified**.
+Booking failure path and phone-variable mapping: **verified**.
 
-Successful booking path: **requires one controlled UAT booking before relying on it for production calls**.
+Successful booking and SMS delivery: **requires one controlled UAT booking before relying on it for production calls**.
