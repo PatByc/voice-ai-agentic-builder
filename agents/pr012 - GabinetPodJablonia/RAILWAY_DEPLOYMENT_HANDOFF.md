@@ -1,13 +1,17 @@
-# PR012 LiveKit worker — blocked draft
+# PR012 LiveKit worker — Railway handoff
 
-Railway service `PR012 LiveKit Agent` (`a97e3c2d-2371-4088-9afd-a094300fe059`) exists as an undeployed shell. Do not connect its source or deploy it yet. settings.json sets clinic_approved=false and startup fails before registration. There are no approved clinic facts. The prompt's workflow is a draft inherited from the source application and must be reviewed for this clinic before use.
+This folder is the source of truth for `PR012 LiveKit Agent` (`a97e3c2d-2371-4088-9afd-a094300fe059`). `settings.json` has `clinic_approved=true`, approved OCR/FAQ facts and agent name `pr012-gabinet-pod-jablonia`.
 
-When approved, create a separate LiveKit Cloud project and run `../scripts/configure-livekit-worker-credentials.sh` interactively to stage LIVEKIT_URL, LIVEKIT_API_KEY and LIVEKIT_API_SECRET. Agent name: pr012-gabinet-pod-jablonia. The Railway service already has root /livekit-agent, build/start commands, one European replica configuration and 600-second drain. The dashboard service configuration is not the worker configuration.
+Railway source:
+- repository: `PatByc/voice-ai-agentic-builder`, branch `main`;
+- root directory: `/agents/pr012 - GabinetPodJablonia`;
+- config file: `/agents/pr012 - GabinetPodJablonia/railway.json`;
+- one worker replica, 600-second drain, no public domain or healthcheck.
 
-Use a new report secret shared only with PR012 Dashboard; LIVEKIT_EOCR_URL must point to its private /api/webhooks/livekit endpoint. Never give the worker dashboard database credentials. Do not copy PR011 secrets, knowledge indexes, SIP routes or bucket credentials.
+Use only PR012-scoped LiveKit key/secret, private PR012 dashboard EOCR endpoint/secret and PR012-Recordings bucket references. Never give the worker database credentials or PR011 storage credentials. The current LiveKit URL/project boundary is shared with PR011, while API credentials, worker name and Railway service are separate.
 
-Only gpt-live-client is configured. The older cascade code is not an approved configuration and must not be enabled without review. Full SDK/runtime and staging conversation tests are pending. Configuration/calendar tests can run without LiveKit credentials.
+The configured `gpt-live-client` variant uses prompt-injected approved facts. Do not enable the dormant cascade/Upstash path without a separate review. Recordings and durable report outbox use the isolated PR012 bucket; `PR012 Recordings Archive` replays queued reports every 15 minutes.
 
-Recordings/storage and report retry service require separate configuration and an owner-approved retention policy. No worker deployment, recording bucket or telephone route has been provisioned.
+Deployment activates LiveKit registration but does not change SIP/telephone routing. Before phone cutover, verify worker registration, run browser/Agent Console staging conversations, inspect factual and safety behavior, and confirm EOCR reaches `https://gabinetpodjablonia.liniavet.pl` through the private endpoint. Production routing requires separate owner approval.
 
-See ../docs/OPEN-POINTS.md and ../docs/DEPLOYMENT.md. Never change clinic_approved merely to bypass the gate; approve facts, safety/callback workflow, prompt, tests and staging call first.
+Known follow-up: lock transitive Python dependencies with reviewed hashes and keep screenshot evidence outside the runtime build context where practical.

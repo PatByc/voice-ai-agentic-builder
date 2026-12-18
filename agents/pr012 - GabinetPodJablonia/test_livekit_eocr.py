@@ -64,7 +64,7 @@ class LivekitEocrTest(unittest.IsolatedAsyncioTestCase):
 
     async def test_sip_report_is_queued_before_delivery(self):
         required = {
-            "LIVEKIT_EOCR_URL": "http://dashboard.railway.internal:3000/api/webhooks/livekit",
+            "LIVEKIT_EOCR_URL": "http://pr012-gabinetpodjablonia.railway.internal:8080/api/webhooks/livekit",
             "LIVEKIT_EOCR_SECRET": "x" * 32,
             "AWS_ENDPOINT_URL": "https://example.invalid",
             "AWS_S3_BUCKET_NAME": "synthetic",

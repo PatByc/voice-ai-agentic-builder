@@ -3,7 +3,7 @@
   "build": {
     "builder": "RAILPACK",
     "buildCommand": "pip install --no-cache-dir -r requirements.txt",
-    "watchPatterns": ["/livekit-agent/**"]
+    "watchPatterns": ["/agents/pr012 - GabinetPodJablonia/**"]
   },
   "deploy": {
     "startCommand": "python agent.py start --drain-timeout 600",
