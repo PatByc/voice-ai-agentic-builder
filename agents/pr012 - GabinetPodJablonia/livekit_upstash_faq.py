@@ -34,7 +34,7 @@ async def query_pr012_faq(data: str) -> list[dict]:
 
 @function_tool(name="search_pr012_faq")
 async def search_pr012_faq(context: RunContext, data: str) -> list[dict]:
-    """Search approved Gabinet pod Jablonia clinic information before answering a clinic-specific factual question.
+    """Search approved Gabinet pod Jabłonią clinic information before answering a clinic-specific factual question.
 
     Args:
         data: Complete caller question with relevant conversational context, not keywords alone.
@@ -44,6 +44,6 @@ async def search_pr012_faq(context: RunContext, data: str) -> list[dict]:
         results = await query_pr012_faq(data)
     except Exception as exc:
         logger.warning("Approved FAQ lookup failed")
-        raise ToolError("No reliable Gabinet pod Jablonia knowledge result is available. Do not guess; refer the caller to clinic staff.") from exc
+        raise ToolError("No reliable Gabinet pod Jabłonią knowledge result is available. Do not guess; refer the caller to clinic staff.") from exc
     logger.info("Approved FAQ lookup completed: %d result(s)", len(results))
     return results

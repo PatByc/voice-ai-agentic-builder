@@ -53,7 +53,7 @@ OPENING_HOURS = re.compile(
     r"(?:gabinet-pod-jablonia|klinika|przychodnia)\b.{0,35}\b(?:otwart\w*|czynn\w*))\b",
     re.IGNORECASE,
 )
-OPENING_HOURS_FAQ = "W jakich godzinach Gabinet pod Jablonia jest otwarte w tygodniu, weekendy i święta?"
+OPENING_HOURS_FAQ = "W jakich godzinach Gabinet pod Jabłonią jest otwarte w tygodniu, weekendy i święta?"
 CALENDAR_QUESTION = re.compile(r"\b(?:jaki|jaka|który|która)\b.*\b(?:dzień|data)\b", re.IGNORECASE)
 CALENDAR_RELATIVE = re.compile(r"\b(?:dziś|dzisiaj|jutro|pojutrze)\b", re.IGNORECASE)
 

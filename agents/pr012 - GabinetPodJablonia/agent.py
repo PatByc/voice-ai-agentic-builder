@@ -85,7 +85,7 @@ def _format_knowledge(results: list[dict]) -> str:
     if not facts:
         return (
             "Nie mam potwierdzonej informacji. Najlepiej sprawdzić to bezpośrednio "
-            "z personelem Gabinet pod Jablonia."
+            "z personelem Gabinet pod Jabłonią."
         )
 
     return "\n\n".join(facts)
@@ -123,7 +123,7 @@ def _inject_runtime_context(template: str, caller_number: str | None, clinic_sta
     return template.replace(
         marker,
         f"{marker}{runtime_calendar_context()}\n"
-        f"- Gabinet pod Jablonia status at call start, based on approved opening hours: {clinic_status}.\n"
+        f"- Gabinet pod Jabłonią status at call start, based on approved opening hours: {clinic_status}.\n"
         f"- Lead's phone number: {phone_context}\n",
         1,
     )

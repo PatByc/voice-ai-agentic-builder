@@ -70,7 +70,7 @@ class TemporalContextTests(unittest.TestCase):
             faq_query_with_poland_date("Jak pracujecie jutro?", tuesday),
         )
         followup = faq_query_with_poland_date("A pojutrze?", tuesday)
-        self.assertIn("W jakich godzinach Gabinet pod Jablonia jest otwarte", followup)
+        self.assertIn("W jakich godzinach Gabinet pod Jabłonią jest otwarte", followup)
         self.assertIn("czwartek, 2026-11-26", followup)
 
     def test_named_weekday_and_no_date(self) -> None:
@@ -88,10 +88,10 @@ class TemporalContextTests(unittest.TestCase):
         thursday = datetime(2026, 11, 26, 10, 0, tzinfo=timezone.utc)
         question = "Jak pracujecie jutro?"
         query = faq_query_with_poland_date(question, thursday)
-        self.assertIn("W jakich godzinach Gabinet pod Jablonia jest otwarte", query)
+        self.assertIn("W jakich godzinach Gabinet pod Jabłonią jest otwarte", query)
         self.assertIn("piątek, 2026-11-27", query)
         self.assertEqual(
-            "Jutro Gabinet pod Jablonia jest otwarte od 12:00 do 20:00.",
+            "Jutro Gabinet pod Jabłonią jest otwarte od 12:00 do 20:00.",
             opening_hours_answer(question, [UNRELATED_RESULT, HOURS_RESULT], thursday),
         )
         self.assertEqual(

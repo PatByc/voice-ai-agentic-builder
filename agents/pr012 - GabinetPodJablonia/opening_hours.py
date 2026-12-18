@@ -5,10 +5,11 @@ from datetime import date, time, timedelta
 
 from temporal_context import poland_now, resolved_reference_date
 
+# Technical source filename remains ASCII-compatible; spoken clinic names use Polish diacritics.
 SOURCE = "KB_PR012_Gabinet pod Jablonia_v2.md"
 NO_CONFIRMED_HOURS = (
     "Nie mam potwierdzonych godzin otwarcia na ten dzień. "
-    "Najlepiej sprawdzić to bezpośrednio z personelem Gabinet pod Jablonia."
+    "Najlepiej sprawdzić to bezpośrednio z personelem Gabinet pod Jabłonią."
 )
 WEEKDAY_HOURS = re.compile(
     r"od\s+poniedziałku\s+do\s+piątku\s+od\s+(\d{1,2}:\d{2})\s+do\s+(\d{1,2}:\d{2})",
@@ -117,13 +118,13 @@ def opening_hours_answer(question: str, results: list[dict], now=None) -> str:
         when = "Jutro"
     else:
         when = DAY_PHRASES[target.weekday()].capitalize()
-    return f"{when} Gabinet pod Jablonia jest otwarte od {match.group(1)} do {match.group(2)}."
+    return f"{when} Gabinet pod Jabłonią jest otwarte od {match.group(1)} do {match.group(2)}."
 
 
 def current_clinic_status(results: list[dict], now=None) -> str:
     """Determine open/closed only when today's approved hours are known."""
     local = poland_now(now)
-    answer = opening_hours_answer("Jakie są godziny otwarcia Gabinet pod Jablonia dziś?", results, local)
+    answer = opening_hours_answer("Jakie są godziny otwarcia Gabinet pod Jabłonią dziś?", results, local)
     if answer == NO_CONFIRMED_HOURS:
         return "unknown"
     match = re.search(r"\bod\s+(\d{1,2}:\d{2})\s+do\s+(\d{1,2}:\d{2})\b", answer)

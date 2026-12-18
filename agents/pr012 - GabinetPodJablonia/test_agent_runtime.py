@@ -26,18 +26,28 @@ class AgentConfigurationTests(unittest.TestCase):
         self.assertNotIn("Tatravet", prompt)
         self.assertNotIn("Zakopane", facts)
 
-    def test_prompt_supports_one_fictional_booking_without_calendar_tools(self):
+    def test_prompt_offers_one_booking_without_repetitive_demo_language(self):
         prompt = (ROOT / "prompt.md").read_text(encoding="utf-8")
-        self.assertIn("Fictional demonstration calendar", prompt)
+        self.assertIn("Available appointment times", prompt)
         self.assertIn("Monday through Friday: 13:00, 16:00, 18:30", prompt)
         self.assertIn("Saturday and Sunday: 10:30, 12:00, 13:30", prompt)
-        self.assertIn("Allow at most one fictional booking per call", prompt)
-        self.assertIn("exists only in the current conversation", prompt)
-        self.assertIn("has not been sent to the clinic", prompt)
-        self.assertIn("Do not use a tool or claim that a real calendar was changed", prompt)
-        self.assertNotIn("You cannot check availability, book, confirm, change or cancel appointments.", prompt)
-        self.assertNotIn("Never offer appointment slots or claim that an appointment was booked", prompt)
-        self.assertNotIn("Never offer calendar slots or claim any appointment action succeeded.", prompt)
+        self.assertIn("Allow at most one new booking per call", prompt)
+        self.assertIn("Wizyta została zapisana na", prompt)
+        self.assertIn("Nie mam połączenia z kalendarzem gabinetu", prompt)
+        self.assertNotIn("demonstracyjn", prompt.lower())
+        self.assertNotIn("fictional", prompt.lower())
+        self.assertNotIn("symul", prompt.lower())
+        self.assertNotIn("fikcyjn", prompt.lower())
+
+    def test_spoken_clinic_name_uses_polish_diacritics(self):
+        prompt = (ROOT / "prompt.md").read_text(encoding="utf-8")
+        source = (ROOT / "agent.py").read_text(encoding="utf-8")
+        settings = json.loads((ROOT / "settings.json").read_text(encoding="utf-8"))
+        self.assertIn("Gabinet pod Jabłonią", prompt)
+        self.assertIn("Gabinet pod Jabłonią", source)
+        self.assertEqual(settings["agent_name"], "Gabinet pod Jabłonią")
+        self.assertNotIn("Gabinet pod Jablonia", prompt)
+        self.assertNotIn("Gabinet pod Jablonia", source)
 
 if __name__ == "__main__":
     unittest.main()
