@@ -13,7 +13,7 @@
     "format": "markdown-h1-subject-h2-question"
   },
   "livekit": {
-    "agent_name": "shared-demo-agent",
+    "agent_name": "dpr019-lecznica-soltysia",
     "pipeline": "gpt-live-direct",
     "model": "openai/gpt-live-1",
     "voice": "cedar",
